@@ -60,6 +60,28 @@ CATALOG: dict[str, Procedure] = {
         cost="Verificar el valor vigente en la fuente oficial.",
         source_url="https://www.gob.ec/",
     ),
+    
+        "certificado_votacion": Procedure(
+        name="Certificado de votacion",
+        aliases=(
+            "certificado de votacion",
+            "certificado votacion",
+            "votacion",
+            "certificado electoral",
+        ),
+        requirements=(
+            "Cedula de identidad",
+            "Correo electronico",
+        ),
+        steps=(
+            "Verificar los datos personales del solicitante.",
+            "Consultar la disponibilidad del certificado en el canal oficial.",
+            "Completar la solicitud o acudir al punto de atencion indicado.",
+            "Guardar el comprobante o certificado emitido.",
+        ),
+        cost="Verificar la informacion vigente en la fuente oficial.",
+        source_url="https://www.cne.gob.ec/",
+    ),
 
     "registro_nacimiento": Procedure(
         name="Inscripcion de nacimiento",

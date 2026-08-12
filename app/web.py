@@ -1,6 +1,6 @@
 """Pagina web local para usar TramIA."""
 
-LANDING_PAGE = r'''<!doctype html>
+LANDING_PAGE = r"""<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -263,11 +263,32 @@ LANDING_PAGE = r'''<!doctype html>
       color: var(--status-warn);
       border-color: rgba(251, 191, 36, 0.2);
     }
+<<<<<<< HEAD
 
     .box {
       margin-top: 20px;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
       padding-top: 16px;
+=======
+    .trace b { color: #e4e4e7; font-weight: 600; }
+    .trace ul { padding-left: 0; list-style: none; color: #71717a; margin-top: 16px; font-family: 'Courier New', Courier, monospace; font-size: 12px; }
+    .trace li { margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 12px; }
+    .trace li:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .case { 
+      padding: 18px; border: 1px solid var(--card-border); border-radius: 12px; 
+      font-size: 14px; margin-bottom: 14px; background: rgba(255,255,255,0.02); 
+      transition: all 0.2s; color: #d4d4d8; font-weight: 300;
+    } 
+    .case:hover { transform: translateY(-2px); background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); }
+    .error { color: #f87171; background: rgba(248, 113, 113, 0.1); padding: 18px; border-radius: 12px; border: 1px solid rgba(248, 113, 113, 0.2); font-weight: 400; }
+    .loader { margin: 40px auto; width: 80%; text-align: center; }
+    .loader-text { font-weight: 500; margin-bottom: 15px; color: var(--accent); letter-spacing: 0.5px; }
+    .loader-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; position: relative; }
+    .loader-bar::after { content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 40%; background: var(--accent); border-radius: 10px; animation: load 1s infinite ease-in-out; }
+    @keyframes load { 0% { left: -40%; } 100% { left: 100%; } }
+    @media (max-width: 900px) { 
+      main { grid-template-columns: 1fr; } 
+>>>>>>> ffa3e397bf8ede6a18d9df66a5163099b224aff7
     }
     
     .box strong { font-size: 1.05em; color: #f8fafc; }
@@ -351,6 +372,12 @@ LANDING_PAGE = r'''<!doctype html>
       main { grid-template-columns: 1fr; }
       #result { position: relative; top: 0; }
     }
+    .field-note {
+    margin: 8px 0 0;
+    color: var(--text-muted);
+    font-size: 12px;
+    text-align: right;
+    }
   </style>
 </head>
 <body>
@@ -366,6 +393,7 @@ LANDING_PAGE = r'''<!doctype html>
       <p class="hint">Describe tu trámite con claridad. TramIA validará los requisitos y gestionará la derivación si se requiere supervisión.</p>
       
       <form id="request-form">
+<<<<<<< HEAD
         <label for="name">Nombre completo</label>
         <input id="name" required placeholder="Ej. Ana Pérez" autocomplete="name">
         
@@ -379,6 +407,20 @@ LANDING_PAGE = r'''<!doctype html>
         <textarea id="description" required placeholder="Ej. Necesito renovar mi licencia de conducir por primera vez..."></textarea>
         
         <label>Documentos que ya posees</label>
+=======
+        <label for="name">Nombre completo</label><input id="name" required placeholder="Ej. Ana Perez">
+        <label for="cedula">Cédula de identidad</label><input id="cedula" required placeholder="Ej. 1712345678">
+        <label for="email">Correo electronico</label><input id="email" required type="email" placeholder="ana@correo.com">
+        <label for="description">Que tramite necesitas?</label>
+        <textarea
+          id="description"
+          required
+          maxlength="500"
+          placeholder="Ej. Necesito renovar mi cedula vencida"
+        ></textarea>
+        <p id="description-count" class="field-note">0 / 500 caracteres</p>
+        <label>Documentos que ya tienes</label>
+>>>>>>> ffa3e397bf8ede6a18d9df66a5163099b224aff7
         <div class="docs">
           <label class="doc"><input type="checkbox" value="Cedula de identidad"> Cédula de identidad</label>
           <label class="doc"><input type="checkbox" value="Comprobante de pago"> Comprobante de pago</label>
@@ -386,15 +428,31 @@ LANDING_PAGE = r'''<!doctype html>
           <label class="doc"><input type="checkbox" value="Correo electronico"> Correo electrónico</label>
           <label class="doc"><input type="checkbox" value="Certificado de nacido vivo"> Certificado de nacido vivo</label>
         </div>
+<<<<<<< HEAD
         
         <button type="submit">Analizar solicitud con IA</button>
+=======
+        <button type="submit">Analizar solicitud</button>
+        <button id="reset-form" class="secondary" type="button">
+          Limpiar formulario
+        </button>
+>>>>>>> ffa3e397bf8ede6a18d9df66a5163099b224aff7
       </form>
     </section>
 
     <section id="result">
+<<<<<<< HEAD
       <h2>Resultado de la orientación</h2>
       <div id="result-content" class="empty">Completa el formulario y haz clic en analizar para ver la guía interactiva.</div>
       <button id="pending" class="secondary" type="button">Ver casos pendientes para funcionario</button>
+=======
+      <h2>Resultado de la orientacion</h2>
+      <div id="result-content" class="empty">Completa el formulario para recibir una guia paso a paso.</div>
+      <div style="display: flex; gap: 12px; margin-top: 20px;">
+        <button id="pending" class="secondary" type="button" style="margin-top: 0;">Ver casos para funcionario</button>
+        <button id="export-csv" class="secondary" type="button" style="display: none; margin-top: 0; background: rgba(96,165,250,0.15); border-color: rgba(96,165,250,0.3); color: #93c5fd;">Exportar a CSV</button>
+      </div>
+>>>>>>> ffa3e397bf8ede6a18d9df66a5163099b224aff7
       <div id="pending-content"></div>
     </section>
   </main>
@@ -403,6 +461,7 @@ LANDING_PAGE = r'''<!doctype html>
     const escapeHtml = text => String(text).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
     const list = items => items.length ? `<ul>${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>` : '<p style="color:var(--text-secondary); font-size:13px;">No hay pendientes.</p>';
     const traceList = items => items.length ? `<ul>${items.map(item => `<li>[${escapeHtml(item.created_at.split(' ')[1] || item.created_at)}] <b>${escapeHtml(item.agent)}</b> (${escapeHtml(item.action)}): ${escapeHtml(item.detail)}</li>`).join('')}</ul>` : '';
+<<<<<<< HEAD
     
     document.querySelector('#request-form').addEventListener('submit', async event => {
       event.preventDefault();
@@ -410,6 +469,27 @@ LANDING_PAGE = r'''<!doctype html>
       content.className = 'empty loading-pulse'; 
       content.textContent = 'Analizando trámite y cotejando normativas...';
       
+=======
+    const descriptionInput = document.querySelector("#description");
+    const descriptionCount = document.querySelector("#description-count");
+
+    descriptionInput.addEventListener("input", () => {
+      descriptionCount.textContent =
+        `${descriptionInput.value.length} / 500 caracteres`;
+    });
+    document.querySelector('#request-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const content = document.querySelector('#result-content');
+      content.className = 'loader'; 
+      content.innerHTML = '<div class="loader-text">Analizando la solicitud...</div><div class="loader-bar"></div>';
+      const steps = ['Clasificando trámite...', 'Buscando requisitos oficiales...', 'Validando documentos aportados...', 'Generando guía paso a paso...'];
+      let stepIndex = 0;
+      const loaderInterval = setInterval(() => {
+        if(stepIndex < steps.length && document.querySelector('.loader-text')) { 
+          document.querySelector('.loader-text').textContent = steps[stepIndex++]; 
+        }
+      }, 700);
+>>>>>>> ffa3e397bf8ede6a18d9df66a5163099b224aff7
       const documents = [...document.querySelectorAll('.doc input:checked')].map(item => ({name:item.value, valid:true}));
       const payload = {
         citizen_name: document.querySelector('#name').value,
@@ -420,12 +500,14 @@ LANDING_PAGE = r'''<!doctype html>
       };
       try {
         const response = await fetch('/api/solicitudes', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+        clearInterval(loaderInterval);
         const data = await response.json(); if (!response.ok) throw new Error(data.error || 'No se pudo procesar la solicitud.');
         const guide = data.guide, warning = data.human_review ? ' warn' : '';
         content.className = '';
         content.innerHTML = `<strong>${escapeHtml(guide.procedure_name || 'Solicitud por revisar')}</strong><br><span class="status${warning}">${escapeHtml(data.status.replaceAll('_',' '))}</span><p style="font-size:14px; color:#cbd5e1; margin-top:8px;">${escapeHtml(guide.message)}</p>` +
           `<div class="box"><b>Documentos pendientes</b>${list(guide.missing_documents)}</div>` +
           `<div class="box"><b>Pasos sugeridos</b>${list(guide.steps)}</div>` +
+<<<<<<< HEAD
           (guide.source_url ? `<div class="box"><a class="source-link" href="${guide.source_url}" target="_blank" rel="noreferrer">Consultar fuente oficial ↗</a></div>` : '') +
           `<div class="box trace"><b>Código:</b> ${escapeHtml(data.code)}<br><b>Historial de acciones:</b> ${traceList(data.traceability)}</div>`;
       } catch (error) { content.className = 'error'; content.textContent = error.message; }
@@ -441,8 +523,55 @@ LANDING_PAGE = r'''<!doctype html>
       } catch (e) {
         output.innerHTML = '<p style="color:#f87171; font-size:13px; margin-top:10px;">Error al cargar los casos.</p>';
       }
+=======
+          (guide.source_url ? `<div class="box"><a href="${guide.source_url}" target="_blank" rel="noreferrer">Consultar fuente oficial</a></div>` : '') +
+          `<div class="box trace"><b>Codigo:</b> ${escapeHtml(data.code)}<br><b>Historial de acciones:</b> ${traceList(data.traceability)}</div>`;
+      } catch (error) { 
+        clearInterval(loaderInterval);
+        content.className = 'error'; 
+        content.textContent = error.message; 
+      }
     });
+    let currentCases = [];
+    document.querySelector('#pending').addEventListener('click', async () => {
+      const output = document.querySelector('#pending-content'); output.textContent = 'Cargando...';
+      const response = await fetch('/api/funcionarios/pendientes'); currentCases = await response.json();
+      output.innerHTML = currentCases.length ? currentCases.map(item => `<div class="case"><b>${escapeHtml(item.code)}</b><br>${escapeHtml(item.citizen_name)} - ${escapeHtml(item.description)}</div>`).join('') : '<p class="hint">No hay casos pendientes de revision.</p>';
+      document.querySelector('#export-csv').style.display = currentCases.length ? 'block' : 'none';
+>>>>>>> ffa3e397bf8ede6a18d9df66a5163099b224aff7
+    });
+    document.querySelector('#export-csv').addEventListener('click', () => {
+      if (!currentCases.length) return;
+      const headers = ['Codigo', 'Ciudadano', 'Cedula', 'Email', 'Descripcion', 'Estado'];
+      const rows = [headers.join(',')];
+      for (const c of currentCases) {
+        rows.push([c.code, c.citizen_name, c.cedula, c.email, `"${c.description.replace(/"/g, '""')}"`, c.status].join(','));
+      }
+      const blob = new Blob([rows.join('\\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'casos_pendientes.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+    document.querySelector("#reset-form").addEventListener("click", () => {
+      document.querySelector("#request-form").reset();
+
+      const content = document.querySelector("#result-content");
+      content.className = "empty";
+      content.textContent =
+        "Completa el formulario para recibir una guia paso a paso.";
+
+    document.querySelector("#pending-content").innerHTML = "";
+    document.querySelector("#name").focus();
+  });
   </script>
 </body>
+<<<<<<< HEAD
 </html>
 '''
+=======
+</html>"""
+>>>>>>> ffa3e397bf8ede6a18d9df66a5163099b224aff7

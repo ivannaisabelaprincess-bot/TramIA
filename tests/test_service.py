@@ -17,6 +17,7 @@ class TramServiceTests(unittest.TestCase):
         result = self.service.submit(
             {
                 "citizen_name": "Ana Perez",
+                "cedula": "1312345678",
                 "email": "ana@example.com",
                 "description": "Necesito renovar mi cedula vencida.",
                 "documents": [
@@ -36,9 +37,12 @@ class TramServiceTests(unittest.TestCase):
         result = self.service.submit(
             {
                 "citizen_name": "Luis Mora",
+                "cedula": "1312345678",
                 "email": "luis@example.com",
                 "description": "Quiero resolver un caso administrativo que no esta en el catalogo.",
-                "documents": [],
+                "documents": [
+                    {"name": "Ninguno", "valid": False},
+                ],
             }
         )
 
@@ -51,9 +55,12 @@ class TramServiceTests(unittest.TestCase):
         created = self.service.submit(
             {
                 "citizen_name": "Sofia Diaz",
+                "cedula": "1312345678",
                 "email": "sofia@example.com",
                 "description": "Necesito certificado de antecedentes.",
-                "documents": [],
+                "documents": [
+                    {"name": "Ninguno", "valid": False},
+                ],
             }
         )
         result = self.service.escalate(created["id"], "Caso con datos inconsistentes.")
@@ -62,7 +69,98 @@ class TramServiceTests(unittest.TestCase):
         self.assertEqual(result["status"], "DERIVADO_A_FUNCIONARIO")
         self.assertTrue(result["human_review"])
         self.assertEqual(result["traceability"][-1]["action"], "derivar")
+        
+    def test_rejects_invalid_email(self) -> None:
+        with self.assertRaisesRegex(ValueError, "correo electronico no tiene un formato valido"):
+            self.service.submit(
+                {
+                    "citizen_name": "Ana Perez",
+                    "cedula": "1312345558",
+                    "email": "correo-invalido",
+                    "description": "Necesito renovar mi cedula.",
+                    "documents": [],
+                }
+            )
 
+    def test_rejects_duplicate_documents(self) -> None:
+        with self.assertRaisesRegex(ValueError, "No se pueden repetir documentos"):
+            self.service.submit(
+                {
+                    "citizen_name": "Ana Perez",
+                    "cedula": "1312345678",
+                    "email": "ana@example.com",
+                    "description": "Necesito renovar mi cedula.",
+                    "documents": [
+                        {"name": "Cedula de identidad", "valid": True},
+                        {"name": "Cedula de identidad", "valid": True},
+                    ],
+                }
+            )
+    
+    def test_rejects_invalid_cedula(self) -> None:
+        with self.assertRaisesRegex(
+            ValueError, "cedula debe tener exactamente 10 digitos"
+        ):
+            self.service.submit(
+                {
+                    "citizen_name": "Ana Perez",
+                    "cedula": "12345",
+                    "email": "ana@example.com",
+                    "description": "Necesito renovar mi cedula.",
+                    "documents": [
+                        {"name": "Cedula de identidad", "valid": True},
+                    ],
+                }
+            )
 
+    def test_rejects_short_description(self) -> None:
+        with self.assertRaisesRegex(
+            ValueError, "descripcion debe tener al menos 10 caracteres"
+        ):
+            self.service.submit(
+                {
+                    "citizen_name": "Ana Perez",
+                    "cedula": "1312345678",
+                    "email": "ana@example.com",
+                    "description": "Cedula",
+                    "documents": [
+                        {"name": "Cedula de identidad", "valid": True},
+                    ],
+                }
+            )
+    def test_rejects_too_long_description(self) -> None:
+        with self.assertRaisesRegex(
+            ValueError, "descripcion no puede superar los 500 caracteres"
+        ):
+            self.service.submit(
+                {
+                    "citizen_name": "Ana Perez",
+                    "cedula": "1312345678",
+                    "email": "ana@example.com",
+                    "description": "a" * 501,
+                    "documents": [
+                        {"name": "Cedula de identidad", "valid": True},
+                    ],
+                }
+            )
+
+    def test_orients_voting_certificate_request(self) -> None:
+        result = self.service.submit(
+            {
+                "citizen_name": "Maria Lopez",
+                "cedula": "1312345678",
+                "email": "maria@example.com",
+                "description": "Necesito mi certificado de votacion.",
+                "documents": [
+                    {"name": "Cedula de identidad", "valid": True},
+                    {"name": "Correo electronico", "valid": True},
+                ],
+            }
+        )
+
+        self.assertEqual(result["status"], "ORIENTADO")
+        self.assertEqual(result["procedure_type"], "certificado_votacion")
+        self.assertEqual(result["guide"]["missing_documents"], [])
+        
 if __name__ == "__main__":
     unittest.main()
