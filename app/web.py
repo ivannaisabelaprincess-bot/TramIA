@@ -164,6 +164,11 @@ LANDING_PAGE = r"""<!doctype html>
     } 
     .case:hover { transform: translateY(-2px); background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); }
     .error { color: #f87171; background: rgba(248, 113, 113, 0.1); padding: 18px; border-radius: 12px; border: 1px solid rgba(248, 113, 113, 0.2); font-weight: 400; }
+    .loader { margin: 40px auto; width: 80%; text-align: center; }
+    .loader-text { font-weight: 500; margin-bottom: 15px; color: var(--accent); letter-spacing: 0.5px; }
+    .loader-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; position: relative; }
+    .loader-bar::after { content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 40%; background: var(--accent); border-radius: 10px; animation: load 1s infinite ease-in-out; }
+    @keyframes load { 0% { left: -40%; } 100% { left: 100%; } }
     @media (max-width: 900px) { 
       main { grid-template-columns: 1fr; } 
     }
@@ -236,7 +241,15 @@ LANDING_PAGE = r"""<!doctype html>
     document.querySelector('#request-form').addEventListener('submit', async event => {
       event.preventDefault();
       const content = document.querySelector('#result-content');
-      content.className = 'empty'; content.textContent = 'Analizando la solicitud...';
+      content.className = 'loader'; 
+      content.innerHTML = '<div class="loader-text">Analizando la solicitud...</div><div class="loader-bar"></div>';
+      const steps = ['Clasificando trámite...', 'Buscando requisitos oficiales...', 'Validando documentos aportados...', 'Generando guía paso a paso...'];
+      let stepIndex = 0;
+      const loaderInterval = setInterval(() => {
+        if(stepIndex < steps.length && document.querySelector('.loader-text')) { 
+          document.querySelector('.loader-text').textContent = steps[stepIndex++]; 
+        }
+      }, 700);
       const documents = [...document.querySelectorAll('.doc input:checked')].map(item => ({name:item.value, valid:true}));
       const payload = {
         citizen_name: document.querySelector('#name').value,
@@ -247,6 +260,7 @@ LANDING_PAGE = r"""<!doctype html>
       };
       try {
         const response = await fetch('/api/solicitudes', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+        clearInterval(loaderInterval);
         const data = await response.json(); if (!response.ok) throw new Error(data.error || 'No se pudo procesar la solicitud.');
         const guide = data.guide, warning = data.human_review ? ' warn' : '';
         content.className = '';
@@ -255,7 +269,11 @@ LANDING_PAGE = r"""<!doctype html>
           `<div class="box"><b>Pasos sugeridos</b>${list(guide.steps)}</div>` +
           (guide.source_url ? `<div class="box"><a href="${guide.source_url}" target="_blank" rel="noreferrer">Consultar fuente oficial</a></div>` : '') +
           `<div class="box trace"><b>Codigo:</b> ${escapeHtml(data.code)}<br><b>Historial de acciones:</b> ${traceList(data.traceability)}</div>`;
-      } catch (error) { content.className = 'error'; content.textContent = error.message; }
+      } catch (error) { 
+        clearInterval(loaderInterval);
+        content.className = 'error'; 
+        content.textContent = error.message; 
+      }
     });
     let currentCases = [];
     document.querySelector('#pending').addEventListener('click', async () => {
