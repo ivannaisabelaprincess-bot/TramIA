@@ -96,6 +96,22 @@ class TramServiceTests(unittest.TestCase):
                     ],
                 }
             )
+    
+    def test_rejects_invalid_cedula(self) -> None:
+        with self.assertRaisesRegex(
+            ValueError, "cedula debe tener exactamente 10 digitos"
+        ):
+            self.service.submit(
+                {
+                    "citizen_name": "Ana Perez",
+                    "cedula": "12345",
+                    "email": "ana@example.com",
+                    "description": "Necesito renovar mi cedula.",
+                    "documents": [
+                        {"name": "Cedula de identidad", "valid": True},
+                    ],
+                }
+            )
 
 
 if __name__ == "__main__":

@@ -34,6 +34,9 @@ class TramService:
 
         if not cedula:
             raise ValueError("La cedula es obligatoria.")
+        
+        if not cedula.isdigit() or len(cedula) != 10:
+            raise ValueError("La cedula debe tener exactamente 10 digitos.")
 
         if not email:
             raise ValueError("El correo electronico es obligatorio.")
