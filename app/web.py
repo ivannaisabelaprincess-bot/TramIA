@@ -59,6 +59,7 @@ LANDING_PAGE = r'''<!doctype html>
   <script>
     const escapeHtml = text => String(text).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
     const list = items => items.length ? `<ul>${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>` : '<p>No hay elementos pendientes.</p>';
+    const traceList = items => items.length ? `<ul>${items.map(item => `<li>[${escapeHtml(item.created_at.split(' ')[1] || item.created_at)}] <b>${escapeHtml(item.agent)}</b> (${escapeHtml(item.action)}): ${escapeHtml(item.detail)}</li>`).join('')}</ul>` : '';
     document.querySelector('#request-form').addEventListener('submit', async event => {
       event.preventDefault();
       const content = document.querySelector('#result-content');
@@ -80,7 +81,7 @@ LANDING_PAGE = r'''<!doctype html>
           `<div class="box"><b>Documentos pendientes</b>${list(guide.missing_documents)}</div>` +
           `<div class="box"><b>Pasos sugeridos</b>${list(guide.steps)}</div>` +
           (guide.source_url ? `<div class="box"><a href="${guide.source_url}" target="_blank" rel="noreferrer">Consultar fuente oficial</a></div>` : '') +
-          `<div class="box trace"><b>Codigo:</b> ${escapeHtml(data.code)}<br><b>Acciones registradas:</b> ${data.traceability.length}</div>`;
+          `<div class="box trace"><b>Codigo:</b> ${escapeHtml(data.code)}<br><b>Historial de acciones:</b> ${traceList(data.traceability)}</div>`;
       } catch (error) { content.className = 'error'; content.textContent = error.message; }
     });
     document.querySelector('#pending').addEventListener('click', async () => {
