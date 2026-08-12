@@ -202,7 +202,10 @@ LANDING_PAGE = r"""<!doctype html>
     <section id="result">
       <h2>Resultado de la orientacion</h2>
       <div id="result-content" class="empty">Completa el formulario para recibir una guia paso a paso.</div>
-      <button id="pending" class="secondary" type="button">Ver casos para funcionario</button>
+      <div style="display: flex; gap: 12px; margin-top: 20px;">
+        <button id="pending" class="secondary" type="button" style="margin-top: 0;">Ver casos para funcionario</button>
+        <button id="export-csv" class="secondary" type="button" style="display: none; margin-top: 0; background: rgba(96,165,250,0.15); border-color: rgba(96,165,250,0.3); color: #93c5fd;">Exportar a CSV</button>
+      </div>
       <div id="pending-content"></div>
     </section>
   </main>
@@ -234,10 +237,28 @@ LANDING_PAGE = r"""<!doctype html>
           `<div class="box trace"><b>Codigo:</b> ${escapeHtml(data.code)}<br><b>Historial de acciones:</b> ${traceList(data.traceability)}</div>`;
       } catch (error) { content.className = 'error'; content.textContent = error.message; }
     });
+    let currentCases = [];
     document.querySelector('#pending').addEventListener('click', async () => {
       const output = document.querySelector('#pending-content'); output.textContent = 'Cargando...';
-      const response = await fetch('/api/funcionarios/pendientes'); const cases = await response.json();
-      output.innerHTML = cases.length ? cases.map(item => `<div class="case"><b>${escapeHtml(item.code)}</b><br>${escapeHtml(item.citizen_name)} - ${escapeHtml(item.description)}</div>`).join('') : '<p class="hint">No hay casos pendientes de revision.</p>';
+      const response = await fetch('/api/funcionarios/pendientes'); currentCases = await response.json();
+      output.innerHTML = currentCases.length ? currentCases.map(item => `<div class="case"><b>${escapeHtml(item.code)}</b><br>${escapeHtml(item.citizen_name)} - ${escapeHtml(item.description)}</div>`).join('') : '<p class="hint">No hay casos pendientes de revision.</p>';
+      document.querySelector('#export-csv').style.display = currentCases.length ? 'block' : 'none';
+    });
+    document.querySelector('#export-csv').addEventListener('click', () => {
+      if (!currentCases.length) return;
+      const headers = ['Codigo', 'Ciudadano', 'Cedula', 'Email', 'Descripcion', 'Estado'];
+      const rows = [headers.join(',')];
+      for (const c of currentCases) {
+        rows.push([c.code, c.citizen_name, c.cedula, c.email, `"${c.description.replace(/"/g, '""')}"`, c.status].join(','));
+      }
+      const blob = new Blob([rows.join('\\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'casos_pendientes.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     });
     document.querySelector("#reset-form").addEventListener("click", () => {
       document.querySelector("#request-form").reset();
