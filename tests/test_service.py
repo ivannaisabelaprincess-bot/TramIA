@@ -144,5 +144,23 @@ class TramServiceTests(unittest.TestCase):
                 }
             )
 
+    def test_orients_voting_certificate_request(self) -> None:
+        result = self.service.submit(
+            {
+                "citizen_name": "Maria Lopez",
+                "cedula": "1312345678",
+                "email": "maria@example.com",
+                "description": "Necesito mi certificado de votacion.",
+                "documents": [
+                    {"name": "Cedula de identidad", "valid": True},
+                    {"name": "Correo electronico", "valid": True},
+                ],
+            }
+        )
+
+        self.assertEqual(result["status"], "ORIENTADO")
+        self.assertEqual(result["procedure_type"], "certificado_votacion")
+        self.assertEqual(result["guide"]["missing_documents"], [])
+        
 if __name__ == "__main__":
     unittest.main()
