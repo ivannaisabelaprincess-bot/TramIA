@@ -172,6 +172,12 @@ LANDING_PAGE = r"""<!doctype html>
       header h1 { font-size: 36px; }
       section { padding: 24px; }
     }
+    .field-note {
+    margin: 8px 0 0;
+    color: var(--text-muted);
+    font-size: 12px;
+    text-align: right;
+    }
   </style>
 </head>
 <body>
@@ -184,7 +190,14 @@ LANDING_PAGE = r"""<!doctype html>
         <label for="name">Nombre completo</label><input id="name" required placeholder="Ej. Ana Perez">
         <label for="cedula">Cédula de identidad</label><input id="cedula" required placeholder="Ej. 1712345678">
         <label for="email">Correo electronico</label><input id="email" required type="email" placeholder="ana@correo.com">
-        <label for="description">Que tramite necesitas?</label><textarea id="description" required placeholder="Ej. Necesito renovar mi cedula vencida"></textarea>
+        <label for="description">Que tramite necesitas?</label>
+        <textarea
+          id="description"
+          required
+          maxlength="500"
+          placeholder="Ej. Necesito renovar mi cedula vencida"
+        ></textarea>
+        <p id="description-count" class="field-note">0 / 500 caracteres</p>
         <label>Documentos que ya tienes</label>
         <div class="docs">
           <label class="doc"><input type="checkbox" value="Cedula de identidad"> Cedula de identidad</label>
@@ -213,6 +226,13 @@ LANDING_PAGE = r"""<!doctype html>
     const escapeHtml = text => String(text).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
     const list = items => items.length ? `<ul>${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>` : '<p>No hay elementos pendientes.</p>';
     const traceList = items => items.length ? `<ul>${items.map(item => `<li>[${escapeHtml(item.created_at.split(' ')[1] || item.created_at)}] <b>${escapeHtml(item.agent)}</b> (${escapeHtml(item.action)}): ${escapeHtml(item.detail)}</li>`).join('')}</ul>` : '';
+    const descriptionInput = document.querySelector("#description");
+    const descriptionCount = document.querySelector("#description-count");
+
+    descriptionInput.addEventListener("input", () => {
+      descriptionCount.textContent =
+        `${descriptionInput.value.length} / 500 caracteres`;
+    });
     document.querySelector('#request-form').addEventListener('submit', async event => {
       event.preventDefault();
       const content = document.querySelector('#result-content');
