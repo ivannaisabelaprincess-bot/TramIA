@@ -128,6 +128,21 @@ class TramServiceTests(unittest.TestCase):
                     ],
                 }
             )
+    def test_rejects_too_long_description(self) -> None:
+        with self.assertRaisesRegex(
+            ValueError, "descripcion no puede superar los 500 caracteres"
+        ):
+            self.service.submit(
+                {
+                    "citizen_name": "Ana Perez",
+                    "cedula": "1312345678",
+                    "email": "ana@example.com",
+                    "description": "a" * 501,
+                    "documents": [
+                        {"name": "Cedula de identidad", "valid": True},
+                    ],
+                }
+            )
 
 if __name__ == "__main__":
     unittest.main()

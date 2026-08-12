@@ -51,6 +51,11 @@ class TramService:
             raise ValueError(
                 "La descripcion debe tener al menos 10 caracteres."
             )
+            
+        if len(description) > 500:
+            raise ValueError(
+                "La descripcion no puede superar los 500 caracteres."
+            )
 
         if not isinstance(documents, list):
             raise ValueError("Los documentos deben enviarse como una lista.")
