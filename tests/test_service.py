@@ -17,6 +17,7 @@ class TramServiceTests(unittest.TestCase):
         result = self.service.submit(
             {
                 "citizen_name": "Ana Perez",
+                "cedula": "1312345678",
                 "email": "ana@example.com",
                 "description": "Necesito renovar mi cedula vencida.",
                 "documents": [
@@ -36,6 +37,7 @@ class TramServiceTests(unittest.TestCase):
         result = self.service.submit(
             {
                 "citizen_name": "Luis Mora",
+                "cedula": "1312345678",
                 "email": "luis@example.com",
                 "description": "Quiero resolver un caso administrativo que no esta en el catalogo.",
                 "documents": [],
@@ -51,6 +53,7 @@ class TramServiceTests(unittest.TestCase):
         created = self.service.submit(
             {
                 "citizen_name": "Sofia Diaz",
+                "cedula": "1312345678",
                 "email": "sofia@example.com",
                 "description": "Necesito certificado de antecedentes.",
                 "documents": [],
@@ -68,6 +71,7 @@ class TramServiceTests(unittest.TestCase):
             self.service.submit(
                 {
                     "citizen_name": "Ana Perez",
+                    "cedula": "1312345558",
                     "email": "correo-invalido",
                     "description": "Necesito renovar mi cedula.",
                     "documents": [],
@@ -79,6 +83,7 @@ class TramServiceTests(unittest.TestCase):
             self.service.submit(
                 {
                     "citizen_name": "Ana Perez",
+                    "cedula": "1312345678",
                     "email": "ana@example.com",
                     "description": "Necesito renovar mi cedula.",
                     "documents": [
