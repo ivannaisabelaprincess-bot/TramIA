@@ -8,131 +8,168 @@ LANDING_PAGE = r'''<!doctype html>
   <title>TramIA | Orientacion de tramites</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root { 
-      --ink: #1e293b; 
-      --blue: #2563eb; 
-      --blue-hover: #1d4ed8;
-      --pale: #eff6ff; 
-      --line: #e2e8f0; 
-      --good: #059669; 
-      --warn: #d97706;
-      --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-      --header-gradient: linear-gradient(135deg, #1e293b 0%, #3b82f6 100%);
-      --card-bg: rgba(255, 255, 255, 0.95);
-      --shadow-sm: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
-      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-      --radius: 16px;
+      --bg-dark: #09090b;
+      --card-bg: rgba(24, 24, 27, 0.65);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --accent: #60a5fa;
+      --accent-glow: rgba(96, 165, 250, 0.5);
+      --gradient-btn: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+      --good: #34d399; 
+      --warn: #fbbf24;
+      --radius: 20px;
     }
     * { box-sizing: border-box; }
     body { 
       margin: 0; 
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
-      background: var(--bg-gradient); 
-      color: var(--ink); 
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif; 
+      background-color: var(--bg-dark); 
+      color: var(--text-main); 
       min-height: 100vh;
+      overflow-x: hidden;
     }
-    header { 
-      background: var(--header-gradient); 
-      color: white; 
-      padding: 40px max(24px, calc((100% - 1080px) / 2)); 
-      box-shadow: var(--shadow-md);
-      position: relative;
-      overflow: hidden;
-    }
-    header::before {
+    /* Animated Mesh Gradient Background */
+    body::before {
       content: '';
-      position: absolute;
-      top: -50%; left: -50%; width: 200%; height: 200%;
-      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: 
+        radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
+      z-index: -1;
       pointer-events: none;
     }
-    header h1 { margin: 0; font-size: 36px; font-weight: 800; letter-spacing: -0.5px; } 
-    header p { margin: 10px 0 0; opacity: 0.9; font-size: 1.1rem; max-width: 600px; line-height: 1.5; }
+    header { 
+      padding: 50px max(24px, calc((100% - 1080px) / 2)) 40px; 
+      text-align: center;
+    }
+    header h1 { 
+      margin: 0; font-size: 48px; font-weight: 800; 
+      background: linear-gradient(to right, #fff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -1px;
+    } 
+    header p { 
+      margin: 12px auto 0; font-size: 1.15rem; color: var(--text-muted); 
+      max-width: 600px; line-height: 1.5; font-weight: 300;
+    }
     main { 
       max-width: 1080px; 
-      margin: -20px auto 40px; 
+      margin: 0 auto 60px; 
       padding: 0 24px; 
       display: grid; 
-      grid-template-columns: 1.15fr 0.85fr; 
-      gap: 30px; 
-      position: relative;
-      z-index: 10;
+      grid-template-columns: 1fr 1fr; 
+      gap: 32px; 
     }
     section { 
       background: var(--card-bg); 
-      border: 1px solid rgba(255, 255, 255, 0.5); 
+      border: 1px solid var(--card-border); 
       border-radius: var(--radius); 
-      padding: 32px; 
-      box-shadow: var(--shadow-md);
-      backdrop-filter: blur(10px);
+      padding: 36px; 
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
     }
-    h2 { margin: 0 0 12px; font-size: 22px; font-weight: 700; color: #0f172a; } 
-    .hint { color: #64748b; margin: 0 0 24px; line-height: 1.5; font-size: 15px; }
-    label { display: block; margin: 16px 0 8px; font-weight: 600; font-size: 14px; color: #334155; }
+    h2 { margin: 0 0 12px; font-size: 24px; font-weight: 700; color: #fff; letter-spacing: -0.5px; } 
+    .hint { color: var(--text-muted); margin: 0 0 28px; line-height: 1.5; font-size: 15px; font-weight: 300; }
+    label { display: block; margin: 18px 0 8px; font-weight: 500; font-size: 14px; color: #e4e4e7; }
     input, textarea { 
       width: 100%; 
-      border: 2px solid #cbd5e1; 
-      border-radius: 10px; 
-      padding: 12px 14px; 
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1); 
+      border-radius: 12px; 
+      padding: 14px 16px; 
       font: inherit; 
-      color: inherit;
-      transition: all 0.2s ease;
-      background: #f8fafc;
+      color: white;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    textarea { min-height: 110px; resize: vertical; } 
+    input::placeholder, textarea::placeholder { color: #52525b; }
+    textarea { min-height: 120px; resize: vertical; } 
     input:focus, textarea:focus { 
       outline: none; 
-      border-color: var(--blue);
-      background: white;
-      box-shadow: 0 0 0 4px var(--pale);
+      border-color: var(--accent);
+      background: rgba(0, 0, 0, 0.5);
+      box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.15);
     }
-    .docs { display: grid; gap: 10px; margin-top: 10px; } 
+    .docs { display: grid; gap: 12px; margin-top: 12px; } 
     .doc { 
-      display: flex; gap: 12px; align-items: center; padding: 12px 16px; 
-      border: 1px solid var(--line); border-radius: 10px; 
-      font-size: 14px; font-weight: 500;
-      transition: all 0.2s ease; cursor: pointer;
-      background: white;
+      display: flex; gap: 12px; align-items: center; padding: 14px 18px; 
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05); 
+      border-radius: 12px; 
+      font-size: 14px; font-weight: 400; color: #d4d4d8;
+      transition: all 0.3s ease; cursor: pointer;
     }
-    .doc:hover { border-color: #94a3b8; background: #f8fafc; transform: translateY(-1px); }
-    .doc input { width: 18px; height: 18px; cursor: pointer; accent-color: var(--blue); } 
+    .doc:hover { 
+      background: rgba(255, 255, 255, 0.08); 
+      border-color: rgba(255, 255, 255, 0.15); 
+      transform: translateY(-2px); 
+    }
+    .doc input { width: 18px; height: 18px; cursor: pointer; accent-color: var(--accent); } 
     button { 
-      background: var(--blue); color: white; border: 0; padding: 14px 24px; 
-      border-radius: 10px; font-weight: 700; font-size: 15px; 
-      cursor: pointer; margin-top: 24px; width: 100%;
-      transition: all 0.2s ease;
-      box-shadow: var(--shadow-sm);
+      background: var(--gradient-btn); color: white; border: 0; padding: 16px 24px; 
+      border-radius: 12px; font-weight: 600; font-size: 16px; letter-spacing: 0.5px;
+      cursor: pointer; margin-top: 32px; width: 100%;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.25);
     }
-    button:hover { background: var(--blue-hover); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); } 
-    button.secondary { background: #f1f5f9; color: #475569; margin-top: 15px; }
-    button.secondary:hover { background: #e2e8f0; color: #1e293b; box-shadow: none; }
+    button:hover { 
+      transform: translateY(-3px); 
+      box-shadow: 0 12px 25px rgba(139, 92, 246, 0.4); 
+      filter: brightness(1.1);
+    } 
+    button.secondary { 
+      background: rgba(255, 255, 255, 0.05); color: #e4e4e7; margin-top: 20px; 
+      border: 1px solid rgba(255,255,255,0.1); box-shadow: none;
+    }
+    button.secondary:hover { background: rgba(255, 255, 255, 0.1); color: white; }
     #result { min-height: 400px; display: flex; flex-direction: column; } 
-    .empty { color: #94a3b8; padding: 40px 0; text-align: center; font-style: italic; margin: auto; } 
+    .empty { color: #52525b; padding: 60px 0; text-align: center; font-style: italic; font-weight: 300; margin: auto; } 
     .status { 
-      display: inline-block; margin: 12px 0; padding: 6px 14px; 
-      border-radius: 99px; font-size: 13px; font-weight: 700; 
-      background: #dcfce7; color: var(--good); 
-      border: 1px solid #bbf7d0;
+      display: inline-block; margin: 16px 0; padding: 6px 16px; 
+      border-radius: 99px; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+      background: rgba(52, 211, 153, 0.1); color: var(--good); 
+      border: 1px solid rgba(52, 211, 153, 0.2);
+      box-shadow: 0 0 15px rgba(52, 211, 153, 0.1);
     }
-    .status.warn { background: #fef3c7; color: var(--warn); border-color: #fde68a; } 
-    .box { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 18px; } 
-    ul { padding-left: 24px; line-height: 1.7; margin: 10px 0; color: #475569; } 
-    li { margin-bottom: 6px; }
-    a { color: var(--blue); text-decoration: none; font-weight: 500; }
-    a:hover { text-decoration: underline; }
-    .trace { font-size: 13px; color: #cbd5e1; background: #0f172a; padding: 20px; border-radius: 12px; margin-top: 25px; border-top: none; box-shadow: inset 0 2px 4px rgba(0,0,0,0.3); }
-    .trace b { color: white; }
-    .trace ul { padding-left: 0; list-style: none; color: #94a3b8; margin-top: 12px; font-family: monospace; }
-    .trace li { margin-bottom: 8px; border-bottom: 1px solid #1e293b; padding-bottom: 8px; }
+    .status.warn { 
+      background: rgba(251, 191, 36, 0.1); color: var(--warn); 
+      border-color: rgba(251, 191, 36, 0.2);
+      box-shadow: 0 0 15px rgba(251, 191, 36, 0.1);
+    } 
+    .box { margin-top: 24px; border-top: 1px solid var(--card-border); padding-top: 24px; } 
+    ul { padding-left: 24px; line-height: 1.7; margin: 12px 0; color: #d4d4d8; font-weight: 300; } 
+    li { margin-bottom: 8px; }
+    a { color: var(--accent); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+    a:hover { color: #93c5fd; text-decoration: underline; }
+    .trace { 
+      font-size: 13px; color: #a1a1aa; 
+      background: rgba(0, 0, 0, 0.4); padding: 24px; 
+      border-radius: 16px; margin-top: 32px; border-top: none; 
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .trace b { color: #e4e4e7; font-weight: 600; }
+    .trace ul { padding-left: 0; list-style: none; color: #71717a; margin-top: 16px; font-family: 'Courier New', Courier, monospace; font-size: 12px; }
+    .trace li { margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 12px; }
     .trace li:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-    .case { padding: 16px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; margin-bottom: 12px; background: white; transition: transform 0.2s; } 
-    .case:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-    .error { color: #b91c1c; background: #fef2f2; padding: 16px; border-radius: 10px; border: 1px solid #fca5a5; font-weight: 500; }
-    @media (max-width: 768px) { 
-      main { grid-template-columns: 1fr; margin-top: 0; padding: 20px 16px; } 
-      header { padding: 30px 20px 50px; } 
+    .case { 
+      padding: 18px; border: 1px solid var(--card-border); border-radius: 12px; 
+      font-size: 14px; margin-bottom: 14px; background: rgba(255,255,255,0.02); 
+      transition: all 0.2s; color: #d4d4d8; font-weight: 300;
+    } 
+    .case:hover { transform: translateY(-2px); background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); }
+    .error { color: #f87171; background: rgba(248, 113, 113, 0.1); padding: 18px; border-radius: 12px; border: 1px solid rgba(248, 113, 113, 0.2); font-weight: 400; }
+    @media (max-width: 900px) { 
+      main { grid-template-columns: 1fr; } 
+    }
+    @media (max-width: 600px) { 
+      header { padding: 40px 20px 30px; }
+      header h1 { font-size: 36px; }
       section { padding: 24px; }
     }
   </style>
