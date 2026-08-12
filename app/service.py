@@ -46,6 +46,11 @@ class TramService:
 
         if not description:
             raise ValueError("La descripcion del tramite es obligatoria.")
+        
+        if len(description) < 10:
+            raise ValueError(
+                "La descripcion debe tener al menos 10 caracteres."
+            )
 
         if not isinstance(documents, list):
             raise ValueError("Los documentos deben enviarse como una lista.")

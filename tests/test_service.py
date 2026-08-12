@@ -113,6 +113,21 @@ class TramServiceTests(unittest.TestCase):
                 }
             )
 
+    def test_rejects_short_description(self) -> None:
+        with self.assertRaisesRegex(
+            ValueError, "descripcion debe tener al menos 10 caracteres"
+        ):
+            self.service.submit(
+                {
+                    "citizen_name": "Ana Perez",
+                    "cedula": "1312345678",
+                    "email": "ana@example.com",
+                    "description": "Cedula",
+                    "documents": [
+                        {"name": "Cedula de identidad", "valid": True},
+                    ],
+                }
+            )
 
 if __name__ == "__main__":
     unittest.main()
