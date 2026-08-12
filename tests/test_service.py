@@ -40,7 +40,9 @@ class TramServiceTests(unittest.TestCase):
                 "cedula": "1312345678",
                 "email": "luis@example.com",
                 "description": "Quiero resolver un caso administrativo que no esta en el catalogo.",
-                "documents": [],
+                "documents": [
+                    {"name": "Ninguno", "valid": False},
+                ],
             }
         )
 
@@ -56,7 +58,9 @@ class TramServiceTests(unittest.TestCase):
                 "cedula": "1312345678",
                 "email": "sofia@example.com",
                 "description": "Necesito certificado de antecedentes.",
-                "documents": [],
+                "documents": [
+                    {"name": "Ninguno", "valid": False},
+                ],
             }
         )
         result = self.service.escalate(created["id"], "Caso con datos inconsistentes.")

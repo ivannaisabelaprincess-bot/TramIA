@@ -84,3 +84,27 @@ Las pruebas cubren la orientacion automatica, la derivacion de un tramite descon
 - Incorporar autenticacion y roles para ciudadanos y funcionarios.
 - Almacenar archivos de documentos de forma segura; este MVP solo maneja sus metadatos.
 - Agregar una interfaz web y mecanismos de privacidad, consentimiento y retencion de datos.
+
+## Arquitectura del sistema
+
+TramIA trabaja con agentes especializados para organizar la atención inicial de trámites:
+
+- **Agente de clasificación:** identifica el tipo de trámite según la descripción del ciudadano.
+- **Agente de información oficial:** consulta el catálogo referencial de requisitos, pasos y enlaces oficiales.
+- **Agente de validación documental:** revisa los documentos declarados e identifica documentos faltantes.
+- **Agente de guía personalizada:** genera una orientación clara para el ciudadano.
+- **Orquestador:** registra las acciones y deriva los casos no reconocidos a un funcionario.
+
+## Estructura del proyecto
+
+```text
+TramIA/
+├── app/
+│   ├── agents.py       # Agentes y catálogo de trámites
+│   ├── database.py     # Persistencia SQLite y trazabilidad
+│   ├── server.py       # API y servidor local
+│   ├── service.py      # Orquestación y validaciones
+│   └── web.py          # Interfaz HTML, CSS y JavaScript
+├── tests/
+│   └── test_service.py # Pruebas automatizadas
+└── README.md
