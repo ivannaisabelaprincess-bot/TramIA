@@ -42,7 +42,6 @@ CATALOG: dict[str, Procedure] = {
         cost="Verificar el valor vigente en la fuente oficial.",
         source_url="https://www.registrocivil.gob.ec/",
     ),
-
     "renovacion_pasaporte": Procedure(
         name="Renovacion de pasaporte",
         aliases=("pasaporte", "renovar pasaporte", "pasaporte vencido"),
@@ -60,8 +59,7 @@ CATALOG: dict[str, Procedure] = {
         cost="Verificar el valor vigente en la fuente oficial.",
         source_url="https://www.gob.ec/",
     ),
-    
-        "certificado_votacion": Procedure(
+    "certificado_votacion": Procedure(
         name="Certificado de votacion",
         aliases=(
             "certificado de votacion",
@@ -82,7 +80,6 @@ CATALOG: dict[str, Procedure] = {
         cost="Verificar la informacion vigente en la fuente oficial.",
         source_url="https://www.cne.gob.ec/",
     ),
-
     "registro_nacimiento": Procedure(
         name="Inscripcion de nacimiento",
         aliases=("registro nacimiento", "inscripcion nacimiento", "registrar nacimiento"),
@@ -90,6 +87,31 @@ CATALOG: dict[str, Procedure] = {
         steps=("Confirmar el lugar y la fecha de inscripcion.", "Reunir documentos originales vigentes.", "Solicitar atencion por el canal oficial."),
         cost="Verificar la gratuidad o tarifa vigente en la fuente oficial.",
         source_url="https://www.registrocivil.gob.ec/",
+    ),
+    # Nuevos trámites de licencias agregados para evitar errores de clasificación:
+    "renovacion_licencia": Procedure(
+        name="Renovacion de licencia de conducir",
+        aliases=("renovar licencia", "renovacion licencia", "licencia vencida", "renovar mi licencia"),
+        requirements=("Cedula de identidad", "Comprobante de pago", "Licencia anterior"),
+        steps=(
+            "Verificar los requisitos y el valor vigente en la agencia de tránsito.",
+            "Obtener el turno y realizar el pago correspondiente.",
+            "Presentarse en el punto de atención con los documentos.",
+        ),
+        cost="Verificar el valor vigente en la fuente oficial.",
+        source_url="https://www.gob.ec/",
+    ),
+    "licencia_primera_vez": Procedure(
+        name="Obtencion de licencia por primera vez",
+        aliases=("licencia por primera vez", "sacar licencia", "obtener licencia", "licencia nueva", "licencia de conducir"),
+        requirements=("Cedula de identidad", "Comprobante de pago", "Certificado de votacion"),
+        steps=(
+            "Aprobar el curso en una escuela autorizada.",
+            "Aprobar los exámenes teóricos y prácticos.",
+            "Obtener el turno y presentar los requisitos.",
+        ),
+        cost="Verificar el valor vigente en la fuente oficial.",
+        source_url="https://www.gob.ec/",
     ),
 }
 

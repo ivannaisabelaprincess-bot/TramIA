@@ -379,7 +379,7 @@ LANDING_PAGE = r'''<!doctype html>
         <input id="email" required type="email" placeholder="ana@correo.com" autocomplete="email">
         
         <label for="description">¿Qué trámite necesitas?</label>
-        <textarea id="description" required maxlength="500" placeholder="Ej. Necesito renovar mi licencia de conducir por primera vez..."></textarea>
+        <textarea id="description" required maxlength="500" placeholder="Ej. Necesito renovar mi licencia de conducir..."></textarea>
         <p id="description-count" class="field-note">0 / 500 caracteres</p>
         
         <label>Documentos que ya posees</label>
@@ -387,8 +387,10 @@ LANDING_PAGE = r'''<!doctype html>
           <label class="doc"><input type="checkbox" value="Cedula de identidad"> Cédula de identidad</label>
           <label class="doc"><input type="checkbox" value="Comprobante de pago"> Comprobante de pago</label>
           <label class="doc"><input type="checkbox" value="Pasaporte anterior"> Pasaporte anterior</label>
-          <label class="doc"><input type="checkbox" value="Correo electronico"> Correo electrónico</label>
+          <label class="doc"><input type="checkbox" value="Licencia anterior"> Licencia anterior</label>
+          <label class="doc"><input type="checkbox" value="Certificado de votacion"> Certificado de votación</label>
           <label class="doc"><input type="checkbox" value="Certificado de nacido vivo"> Certificado de nacido vivo</label>
+          <label class="doc"><input type="checkbox" value="Correo electronico"> Correo electrónico</label>
         </div>
         
         <button type="submit">Analizar solicitud con IA</button>
