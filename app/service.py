@@ -1,4 +1,4 @@
-"""Orquestador del sistema multiagente."""
+﻿"""Orquestador del sistema multiagente."""
 
 from __future__ import annotations
 
@@ -10,6 +10,8 @@ from typing import Any
 
 from .agents import ClassificationAgent, DocumentValidationAgent, GuideAgent, OfficialInformationAgent
 from .database import TramDatabase
+
+EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
 class TramService:
@@ -27,14 +29,48 @@ class TramService:
         email = str(payload.get("email", "")).strip()
         description = str(payload.get("description", "")).strip()
         documents = payload.get("documents", [])
-        if not citizen_name or not cedula or not email or not description:
-            raise ValueError("citizen_name, cedula, email y description son obligatorios.")
-        if not re.match(r"^[\w\.-]+@[\w\.-]+\.\w+$", email):
-            raise ValueError("El correo electronico proporcionado no tiene un formato valido.")
-        if not isinstance(documents, list) or any(not isinstance(item, dict) or not item.get("name") for item in documents):
-            raise ValueError("documents debe ser una lista de objetos con el campo name.")
+        if not citizen_name:
+            raise ValueError("El nombre completo es obligatorio.")
+
+        if not cedula:
+            raise ValueError("La cedula es obligatoria.")
+
+        if not email:
+            raise ValueError("El correo electronico es obligatorio.")
+
+        if not EMAIL_PATTERN.fullmatch(email):
+            raise ValueError("El correo electronico no tiene un formato valido.")
+
+        if not description:
+            raise ValueError("La descripcion del tramite es obligatoria.")
+
+        if not isinstance(documents, list):
+            raise ValueError("Los documentos deben enviarse como una lista.")
+
         if not documents:
-            raise ValueError("Debe declarar al menos un documento para iniciar el tramite. Si no tiene ninguno, indique 'Ninguno' u otro documento que posea.")
+            raise ValueError("Debe declarar al menos un documento para iniciar el tramite.")
+
+        document_names = set()
+
+        for document in documents:
+            if not isinstance(document, dict):
+                raise ValueError("Cada documento debe contener nombre y estado de validacion.")
+
+            name = str(document.get("name", "")).strip()
+
+            if not name:
+                raise ValueError("Cada documento debe tener un nombre.")
+
+            if not isinstance(document.get("valid"), bool):
+                raise ValueError("Cada documento debe indicar valid como true o false.")
+
+            normalized_name = name.casefold()
+
+            if normalized_name in document_names:
+                raise ValueError("No se pueden repetir documentos.")
+
+            document_names.add(normalized_name)
+            document["name"] = name
 
         procedure_type, confidence = self.classifier.classify(description)
         procedure = self.information.lookup(procedure_type)

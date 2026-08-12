@@ -62,6 +62,31 @@ class TramServiceTests(unittest.TestCase):
         self.assertEqual(result["status"], "DERIVADO_A_FUNCIONARIO")
         self.assertTrue(result["human_review"])
         self.assertEqual(result["traceability"][-1]["action"], "derivar")
+        
+    def test_rejects_invalid_email(self) -> None:
+        with self.assertRaisesRegex(ValueError, "correo electronico no tiene un formato valido"):
+            self.service.submit(
+                {
+                    "citizen_name": "Ana Perez",
+                    "email": "correo-invalido",
+                    "description": "Necesito renovar mi cedula.",
+                    "documents": [],
+                }
+            )
+
+    def test_rejects_duplicate_documents(self) -> None:
+        with self.assertRaisesRegex(ValueError, "No se pueden repetir documentos"):
+            self.service.submit(
+                {
+                    "citizen_name": "Ana Perez",
+                    "email": "ana@example.com",
+                    "description": "Necesito renovar mi cedula.",
+                    "documents": [
+                        {"name": "Cedula de identidad", "valid": True},
+                        {"name": "Cedula de identidad", "valid": True},
+                    ],
+                }
+            )
 
 
 if __name__ == "__main__":
