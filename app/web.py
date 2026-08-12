@@ -1,6 +1,6 @@
 """Pagina web local para usar TramIA."""
 
-LANDING_PAGE = r'''<!doctype html>
+LANDING_PAGE = r"""<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -194,6 +194,9 @@ LANDING_PAGE = r'''<!doctype html>
           <label class="doc"><input type="checkbox" value="Certificado de nacido vivo"> Certificado de nacido vivo</label>
         </div>
         <button type="submit">Analizar solicitud</button>
+        <button id="reset-form" class="secondary" type="button">
+          Limpiar formulario
+        </button>
       </form>
     </section>
     <section id="result">
@@ -236,6 +239,17 @@ LANDING_PAGE = r'''<!doctype html>
       const response = await fetch('/api/funcionarios/pendientes'); const cases = await response.json();
       output.innerHTML = cases.length ? cases.map(item => `<div class="case"><b>${escapeHtml(item.code)}</b><br>${escapeHtml(item.citizen_name)} - ${escapeHtml(item.description)}</div>`).join('') : '<p class="hint">No hay casos pendientes de revision.</p>';
     });
+    document.querySelector("#reset-form").addEventListener("click", () => {
+      document.querySelector("#request-form").reset();
+
+      const content = document.querySelector("#result-content");
+      content.className = "empty";
+      content.textContent =
+        "Completa el formulario para recibir una guia paso a paso.";
+
+    document.querySelector("#pending-content").innerHTML = "";
+    document.querySelector("#name").focus();
+  });
   </script>
 </body>
-</html>'''
+</html>"""
